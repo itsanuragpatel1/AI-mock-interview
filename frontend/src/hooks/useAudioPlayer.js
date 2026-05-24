@@ -46,7 +46,7 @@ export function useAudioPlayer() {
       if (!response.ok) throw new Error('TTS request failed');
 
       const blob = await response.blob();
-      const url = URL.createObjectURL(blob);
+      const url = URL.createObjectURL(new Blob([blob], { type: 'audio/wav' }));
 
       const audio = new Audio(url);
       audioRef.current = audio;

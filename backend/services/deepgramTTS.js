@@ -12,8 +12,9 @@ async function streamTTS(text, voice, responseStream) {
       { text },
       {
         model: voice || 'aura-asteria-en',
-        encoding: 'mp3',
-        container: 'mp3',
+        encoding: 'linear16',
+        container: 'wav',
+        sample_rate: 24000,
       }
     );
 
